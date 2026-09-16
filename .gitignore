@@ -2,3 +2,5 @@ bootloader/build/
 firmware/build/
 *.pdf
 *.zip
+*.PDF
+Netlist.asc

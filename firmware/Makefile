@@ -12,6 +12,7 @@ SIZE    := $(PREFIX)size
 BUILD_DIR := build
 APP_LD ?= STM32F103C6TX_APP.ld
 APP_FLASH_ORIGIN ?= 0x08000400
+POWER_LOAD_TEST ?= 0
 HAL := $(CUBE_F1_PATH)/Drivers/STM32F1xx_HAL_Driver
 CMSIS := $(CUBE_F1_PATH)/Drivers/CMSIS
 USB := $(CUBE_F1_PATH)/Middlewares/ST/STM32_USB_Device_Library
@@ -55,7 +56,7 @@ INCLUDES := \
   -I$(USB)/Class/CDC/Inc
 
 CPU := -mcpu=cortex-m3 -mthumb
-DEFS := -DUSE_HAL_DRIVER -DSTM32F103x6 -DHSE_VALUE=8000000U -DAPP_FLASH_ORIGIN=$(APP_FLASH_ORIGIN)
+DEFS := -DUSE_HAL_DRIVER -DSTM32F103x6 -DHSE_VALUE=8000000U -DAPP_FLASH_ORIGIN=$(APP_FLASH_ORIGIN) -DPOWER_LOAD_TEST=$(POWER_LOAD_TEST)
 CFLAGS := $(CPU) $(DEFS) $(INCLUDES) -std=gnu11 -Os -g3 \
   -ffunction-sections -fdata-sections -flto -Wall -Wextra -Wshadow \
   -Wno-unused-parameter
