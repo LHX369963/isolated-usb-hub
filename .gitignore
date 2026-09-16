@@ -1,0 +1,4 @@
+bootloader/build/
+firmware/build/
+*.pdf
+*.zip
