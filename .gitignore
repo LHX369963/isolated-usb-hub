@@ -1,6 +1,8 @@
 bootloader/build/
 firmware/build/
+docs/datasheets/
 *.pdf
-*.zip
 *.PDF
-Netlist.asc
+.DS_Store
+__pycache__/
+*.pyc

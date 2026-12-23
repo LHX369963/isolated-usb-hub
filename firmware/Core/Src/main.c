@@ -66,6 +66,7 @@ int main(void)
 
   while (1) {
     CDC_CommandTask();
+    SwitchControl_Service();
     PowerLoad_Task();
   }
 }

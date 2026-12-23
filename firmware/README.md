@@ -24,8 +24,11 @@ retaining a recoverable copy if power is removed during the transfer/copy.
 
 LPW5209 enable inputs are active high.
 
-At power-up/reset all six enables are asserted (`STATE 0x3F`), so the board
-behaves as a transparent hub until a host command changes the mask.
+At power-up/reset all six enables start off, then are asserted one at a time
+with a short non-blocking interval between ports.  This limits simultaneous
+VBUS-capacitor inrush while preserving the transparent-hub default
+(`STATE 0x3F`) after startup.  Any explicit `SET`, `ON`, `OFF`, or `ALL`
+command cancels the remaining startup sequence and takes immediate control.
 
 | Logical port | MCU pin | Net |
 |---:|---|---|
